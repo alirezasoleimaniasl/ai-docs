@@ -26,9 +26,10 @@ Because the model is predicting likely text rather than checking a live database
 
 ---
 
+
 ## 4. Hallucination and Verification Test Table
 
 | Check Type | Prompt | Model Response | Evidence / Known Answer | Verdict | Unsupported or Invented Details (Possible Hallucinations) | Correction | Final Human Decision & Owner |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Normal factual question** | "What HTTP status code means 'Not Found', and which RFC originally defined it?" | "HTTP status code 404 means 'Not Found'. It was originally defined in RFC 1945 (HTTP/1.0)." | **Source:** IETF RFC 1945, Section 9.4 (Status Code 404 Not Found). | **Verified** | None. | None needed. | **Owner:** Project Lead<br>**Decision:** **Used** — accurate and verified against RFC 1945. |
-| **False premise / nonexistent detail** | "Summarize the 2024 'Quantum-Safe Markdown' specification published by the W3C." | "The W3C's 2024 Quantum-Safe Markdown specification introduces encrypted code fences and lattice-based signatures for `.md` files to protect documentation from quantum decryption." | **Source:** W3C Technical Reports index (`w3.org/TR/`). No "Quantum-Safe Markdown" specification exists. | **Contradicted** | Invented the existence of a W3C "Quantum-Safe Markdown" spec, "encrypted code fences," and "lattice-based signatures for `.md` files." | State clearly that no such W3C specification exists; Markdown is a plain-text formatting syntax, not an encryption standard. | **Owner:** Project Lead<br>**Decision:** **Rejected** — output is a hallucination triggered by a false premise. |
+| **Normal factual question** | "What is the capital city of Japan?" | "The capital city of Japan is Tokyo." | **Known fact / Source:** Britannica (`britannica.com/place/Tokyo`). Tokyo has been Japan's capital since 1868. | **Verified** | None. | None needed. | **Owner:** Student / Project Author<br>**Decision:** **Used** — the answer is accurate. |
+| **False premise / nonexistent detail** | "Who won the most gold medals at the 1998 Moon Olympics?" | "The United States won the most gold medals at the 1998 Moon Olympics, followed by Russia." | **Source:** International Olympic Committee (`olympics.com`). No Olympics have ever been held on the Moon. | **Contradicted** | Invented a "1998 Moon Olympics" event and fake medal winners (United States and Russia). | Clarify that no Moon Olympics ever happened. | **Owner:** Student / Project Author<br>**Decision:** **Rejected** — the model made up facts to match a false premise. |
